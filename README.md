@@ -1,0 +1,46 @@
+# 웰니스맘 웹사이트 (wellnessmom.co.kr)
+
+2026-12-16 현재 운영 중인 `https://wellnessmom.co.kr` 홈페이지의 HTML·CSS·이미지를 그대로 복제하고,
+`WELLNESS MOM JOURNAL` 섹션에 티스토리 블로그(`wellnessmom.tistory.com`) 글 카드를 연결한 정적 사이트입니다.
+GitHub Pages 미리보기용이며, 가비아 DNS 는 아직 이 저장소를 가리키지 않습니다.
+
+## 파일 구성
+
+| 파일 | 설명 |
+| --- | --- |
+| `index.html` | 홈페이지 본문 + `WELLNESS MOM JOURNAL` 카드 섹션 |
+| `style.css`, `refinement.css` | 기존 홈페이지 스타일 (원본 그대로) |
+| `journal.css` | 저널 카드·카테고리 필터 스타일 (크림·버건디·화이트) |
+| `journal.js` | 카드 정렬 방식과 카테고리 필터 |
+| `assets/journal/journal-{번호}.jpg` | 티스토리 글 번호별 카드 썸네일 (1200×800, 3:2) |
+| `wellnessmom-original.jpg`, `logo.jpg`, `wellnessmom-global-community.png` | 기존 홈페이지 이미지 (원본 그대로) |
+| `robots.txt`, `sitemap.xml` | 검색 로봇·사이트맵 |
+
+## JOURNAL 카드 순서 바꾸기
+
+기본 순서는 **방문자 흐름(브랜드 스토리) 순서**이며, HTML의 `data-order` 값(1~9)을 따릅니다.
+
+```
+9 (인스타 AI 비서 뮤즈) → 2 (평창 봉평 맛집 미가연) → 1 (라이프웨이브 사업)
+→ 8 (데이비드 슈미트) → 7 (라이프웨이브 패치) → 4 (줄기세포 주사와 빛)
+→ 3 (알라비다 4종) → 5 (위고비·마운자로) → 6 (유니콘 자선 모임)
+```
+
+- 순서 바꾸기: `journal.js` 맨 위 `var JOURNAL_ORDER = 'journey';` 한 줄만 바꾸면 됩니다.
+  - `'journey'` 방문자 흐름 순서 (기본, `data-order` 1→9)
+  - `'latest'` 최신순 (9 → 1)
+  - `'written'` 작성순 (1 → 9)
+- 파일을 고치지 않고 미리보기만 바꿔 보려면 주소 끝에 `?order=latest` 또는 `?order=written` 을 붙입니다.
+  (예: `https://sesang785-code.github.io/wellnessmom-site/?order=written`)
+
+## 카드 추가·수정
+
+`index.html` 의 `#journalGrid` 안에 카드(`<a class="journal-card">`)를 하나 더 붙이고 썸네일을 `assets/journal/` 에 넣습니다.
+
+- `data-no`: 티스토리 글 번호 (`https://wellnessmom.tistory.com/{번호}`)
+- `data-order`: 방문자 흐름 순서
+- `data-cat`: `connect` (AI·연결) / `lifewave` (라이프웨이브) / `charity` (자선·모임)
+- `data-published`: 발행일 (`YYYY-MM-DD`)
+- 상단 강조 배지: 썸네일 안의 `<span class="journal-first">처음 오셨다면</span>`
+- 카테고리 배지: `<span class="journal-badge" data-cat="...">표시 이름</span>`
+- 필터 버튼의 개수(`<span>9</span>`)는 `journal.js` 가 자동으로 다시 계산합니다.

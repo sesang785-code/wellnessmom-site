@@ -1,0 +1,71 @@
+/* Wellness Mom Journal — 티스토리 블로그 카드 (크림·버건디·화이트) */
+#channels.journal{display:block}
+.journal-head{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}
+.journal-head .link-row{margin-top:22px}
+
+.journal-board{margin-top:58px}
+
+.journal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.journal-filters{display:flex;flex-wrap:wrap;gap:10px}
+.filter-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid #d8c9b6;border-radius:999px;background:transparent;color:#5a463c;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;letter-spacing:.2px;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filter-btn span{font-family:Georgia,serif;font-size:12px;color:#a48d70;letter-spacing:0}
+.filter-btn:hover{border-color:var(--deep);color:var(--deep)}
+.filter-btn.is-active{background:var(--deep);border-color:var(--deep);color:#fff}
+.filter-btn.is-active span{color:rgba(255,255,255,.72)}
+.filter-btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.journal-more{font-size:13px;color:var(--deep);border-bottom:1px solid var(--deep);padding:4px 0;white-space:nowrap}
+.journal-more span{display:inline-block;margin-left:4px}
+.journal-more:hover{color:var(--red);border-color:var(--red)}
+
+.journal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px}
+.journal-card{display:flex;flex-direction:column;background:#fff;border:1px solid #ebe1d4;border-radius:4px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.journal-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(75,32,44,.10);border-color:#d9c6b2}
+.journal-card[hidden]{display:none!important}
+.journal-card:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+
+.journal-thumb{position:relative;aspect-ratio:3/2;background:#ece3d6;overflow:hidden}
+.journal-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s ease}
+.journal-card:hover .journal-thumb img{transform:scale(1.04)}
+
+.journal-badge,.journal-first{position:absolute;top:14px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.5px;line-height:1;padding:7px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(30,10,15,.14);white-space:nowrap}
+.journal-badge{left:14px;background:rgba(255,255,255,.94);color:var(--deep)}
+.journal-badge::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.journal-badge[data-cat="connect"]{color:#8a6a3e}
+.journal-badge[data-cat="lifewave"]{color:#a3081a}
+.journal-badge[data-cat="charity"]{color:#4f6b52}
+.journal-first{right:14px;background:#9c8057;color:#fff}
+.journal-first::before{content:'✦';font-size:10px;line-height:1}
+
+.journal-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.journal-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:#9b8b7b;letter-spacing:.3px}
+.journal-meta time{font-family:Georgia,'Noto Serif KR',serif;letter-spacing:.6px}
+.journal-body h3{font-family:'Noto Serif KR',serif;font-weight:500;font-size:19px;line-height:1.55;letter-spacing:-.5px;margin:10px 0 0;color:#2c2220;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+.journal-sub{font-size:13.5px;line-height:1.6;color:#8a7a6c;margin:7px 0 0;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.journal-summary{font-size:14px;line-height:1.8;color:var(--muted);margin:12px 0 18px;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.journal-read{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.4px;color:var(--deep);padding-top:14px;border-top:1px solid #f0e8dc}
+.journal-read span{transition:transform .2s}
+.journal-card:hover h3{color:var(--deep)}
+.journal-card:hover .journal-read span{transform:translate(2px,-2px)}
+.journal-empty{font-size:14px;color:var(--muted);padding:30px 0;text-align:center}
+
+@media (max-width:1100px){
+  .journal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:650px){
+  .journal-head{grid-template-columns:1fr;gap:22px}
+  .journal-board{margin-top:38px}
+  .journal-toolbar{gap:14px;padding-bottom:18px;margin-bottom:24px}
+  .journal-filters{gap:8px}
+  .filter-btn{padding:8px 14px;font-size:12px}
+  .journal-grid{grid-template-columns:1fr;gap:22px}
+  .journal-body{padding:18px 18px 20px}
+  .journal-body h3{font-size:18px}
+  .journal-badge,.journal-first{top:12px;font-size:10.5px;padding:6px 10px}
+  .journal-badge{left:12px}
+  .journal-first{right:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .journal-card,.journal-thumb img,.journal-read span{transition:none!important}
+  .journal-card:hover{transform:none}
+  .journal-card:hover .journal-thumb img{transform:none}
+}
