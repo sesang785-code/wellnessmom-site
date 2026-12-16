@@ -4,6 +4,12 @@
 `WELLNESS MOM JOURNAL` 섹션에 티스토리 블로그(`wellnessmom.tistory.com`) 글 카드를 연결한 정적 사이트입니다.
 GitHub Pages 미리보기용이며, 가비아 DNS 는 아직 이 저장소를 가리키지 않습니다.
 
+- 미리보기: https://sesang785-code.github.io/wellnessmom-site/
+- 저장소: https://github.com/sesang785-code/wellnessmom-site
+- GitHub Pages 는 `gh-pages` 브랜치(루트)를 배포 원본으로 사용합니다. `main` 과 같이 바꿀 때 두 브랜치 모두 push 하세요.
+  (예: `git checkout gh-pages && git merge main && git push origin gh-pages && git checkout main`)
+- 정렬 미리보기: 주소 끝에 `?order=latest`(최신순) 또는 `?order=written`(작성순 1→9)을 붙입니다.
+
 ## 파일 구성
 
 | 파일 | 설명 |
