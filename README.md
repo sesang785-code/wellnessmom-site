@@ -24,18 +24,21 @@ GitHub Pages 미리보기용이며, 가비아 DNS 는 아직 이 저장소를 �
 
 ## JOURNAL 카드 순서 바꾸기
 
-기본 순서는 **방문자 흐름(브랜드 스토리) 순서**이며, HTML의 `data-order` 값(1~9)을 따릅니다.
+기본 순서는 **방문자 흐름(브랜드 스토리) 순서**이며, HTML의 `data-order` 값(1~8)을 따릅니다.
 
 ```
-9 (인스타 AI 비서 뮤즈) → 2 (평창 봉평 맛집 미가연) → 1 (라이프웨이브 사업)
+6 (유니콘 자선 모임) → 9 (인스타 AI 비서 뮤즈) → 1 (라이프웨이브 사업)
 → 8 (데이비드 슈미트) → 7 (라이프웨이브 패치) → 4 (줄기세포 주사와 빛)
-→ 3 (알라비다 4종) → 5 (위고비·마운자로) → 6 (유니콘 자선 모임)
+→ 3 (알라비다 4종) → 5 (위고비·마운자로)
 ```
+
+- 2026-12-16: 연말 자선 모임(6) 카드를 맨 위로 올리고, 봉평 맛집 미가연(2) 카드는 목록에서 제외했습니다.
+  (티스토리 원문 `https://wellnessmom.tistory.com/2` 은 그대로 남아 있고, 카드 썸네일 `assets/journal/journal-2.jpg` 도 보관 중입니다.)
 
 - 순서 바꾸기: `journal.js` 맨 위 `var JOURNAL_ORDER = 'journey';` 한 줄만 바꾸면 됩니다.
   - `'journey'` 방문자 흐름 순서 (기본, `data-order` 1→9)
-  - `'latest'` 최신순 (9 → 1)
-  - `'written'` 작성순 (1 → 9)
+  - `'latest'` 최신순 (`data-no` 9 → 1)
+  - `'written'` 작성순 (`data-no` 1 → 9)
 - 파일을 고치지 않고 미리보기만 바꿔 보려면 주소 끝에 `?order=latest` 또는 `?order=written` 을 붙입니다.
   (예: `https://sesang785-code.github.io/wellnessmom-site/?order=written`)
 
