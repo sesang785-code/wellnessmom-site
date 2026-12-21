@@ -31,7 +31,7 @@ h2{font-weight:400;word-break:keep-all}h3{font-weight:500}
 .body-copy blockquote{border-left:1px solid #bca98b;padding-left:25px}
 .number{color:#96764d}.club-steps article{border-bottom-color:var(--line)}
 .connect{background:#4b202c;padding:90px 24px}.connect .eyebrow{color:#dac4a3}
-.connect h2{font-weight:400}.connect p,.connect small{color:#eadfda}
+.connect h2{font-weight:400}.connect p,.connect small{color:#eadfda}.connect small{word-break:keep-all}
 .light{color:#592131;background:#faf7f1;border:1px solid #faf7f1}
 footer{border-top:1px solid var(--line);padding-top:35px;padding-bottom:35px}
 @media(max-width:1100px){header{flex-wrap:wrap}header nav{flex-wrap:wrap}.hero{grid-template-columns:1fr 1fr}.hero h1{font-size:39px}.hero-copy{padding:55px 8%}.hero .hero-lead{font-size:19px}.image-label{font-size:18px}.image-label i{font-size:21px}}
